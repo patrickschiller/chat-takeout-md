@@ -1,0 +1,8 @@
+.github/
+test/
+Claude/
+Gemini/
+Takeout/
+markdown-export/
+chat-archive/
+.DS_Store

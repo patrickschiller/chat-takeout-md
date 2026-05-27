@@ -1,0 +1,42 @@
+{
+  "name": "chat-takeout-md",
+  "version": "0.1.0",
+  "description": "Convert Claude and Gemini data exports into portable Markdown archives with attachments.",
+  "type": "commonjs",
+  "bin": {
+    "chat-takeout-md": "./bin/chat-takeout-md.js"
+  },
+  "scripts": {
+    "convert": "node ./bin/chat-takeout-md.js",
+    "test": "node --test",
+    "prepack": "npm test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "bin/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "SECURITY.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/patrickschiller/chat-takeout-md.git"
+  },
+  "homepage": "https://github.com/patrickschiller/chat-takeout-md#readme",
+  "bugs": {
+    "url": "https://github.com/patrickschiller/chat-takeout-md/issues"
+  },
+  "keywords": [
+    "claude",
+    "gemini",
+    "google-takeout",
+    "markdown",
+    "chat-export",
+    "archive",
+    "cli"
+  ],
+  "license": "MIT"
+}

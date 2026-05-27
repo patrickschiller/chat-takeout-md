@@ -1,0 +1,12 @@
+.DS_Store
+node_modules/
+coverage/
+*.tgz
+
+# Personal source exports and generated archives must never be committed.
+Claude/
+Gemini/
+Takeout/
+takeout-*.zip
+markdown-export/
+chat-archive/

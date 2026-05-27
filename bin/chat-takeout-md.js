@@ -489,6 +489,7 @@ function renderClaudePart(part) {
 }
 
 function convertClaude(options, assets) {
+  if (!options.claude) return { provider: "claude", count: 0, files: [], unavailableAssets: 0 };
   const sourceFile = path.join(options.claude, "conversations.json");
   if (!exists(sourceFile)) return { provider: "claude", count: 0, files: [], unavailableAssets: 0 };
   const conversations = JSON.parse(fs.readFileSync(sourceFile, "utf8"));
@@ -570,6 +571,7 @@ function extractLocalReferences(html) {
 }
 
 function convertGemini(options, assets) {
+  if (!options.gemini) return { provider: "gemini", count: 0, files: [], unavailableAssets: 0 };
   const htmlName = findGeminiHtml(options.gemini);
   if (!htmlName) return { provider: "gemini", count: 0, files: [], unavailableAssets: 0 };
   const html = fs.readFileSync(path.join(options.gemini, htmlName), "utf8");

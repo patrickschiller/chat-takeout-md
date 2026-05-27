@@ -139,6 +139,35 @@ test("reads a ZIP archive and supports dry-run without output", () => {
   assert.equal(fs.existsSync(path.join(output, "index.md")), true);
 });
 
+test("converts a ZIP archive containing only Gemini data", () => {
+  const temporary = fs.mkdtempSync(path.join(os.tmpdir(), "chat-takeout-md-gemini-only-"));
+  const archive = path.join(temporary, "gemini.zip");
+  const output = path.join(temporary, "output");
+  fs.writeFileSync(archive, makeZip({
+    "Takeout/Gemini/MeineAktivitaeten.html": geminiHtml(),
+    "Takeout/Gemini/diagram-aabbccddeeff0011.png": fakePng(),
+  }, true));
+
+  const result = run([archive, "--output", output]);
+  assert.equal(result.status, 0, result.stderr);
+  const manifest = JSON.parse(fs.readFileSync(path.join(output, "manifest.json"), "utf8"));
+  assert.deepEqual(manifest.sources.map((entry) => entry.count), [0, 1]);
+});
+
+test("converts a ZIP archive containing only Claude data", () => {
+  const temporary = fs.mkdtempSync(path.join(os.tmpdir(), "chat-takeout-md-claude-only-"));
+  const archive = path.join(temporary, "claude.zip");
+  const output = path.join(temporary, "output");
+  fs.writeFileSync(archive, makeZip({
+    "Takeout/Claude/conversations.json": claudeJson(),
+  }, true));
+
+  const result = run([archive, "--output", output]);
+  assert.equal(result.status, 0, result.stderr);
+  const manifest = JSON.parse(fs.readFileSync(path.join(output, "manifest.json"), "utf8"));
+  assert.deepEqual(manifest.sources.map((entry) => entry.count), [1, 0]);
+});
+
 test("requires --overwrite for a non-empty output directory", () => {
   const temporary = fs.mkdtempSync(path.join(os.tmpdir(), "chat-takeout-md-output-test-"));
   const source = path.join(temporary, "source");

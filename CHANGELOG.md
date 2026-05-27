@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 - 2026-05-27
+
+- Fix conversion when a ZIP archive contains only Gemini or only Claude exports.
+
 ## 0.1.1 - 2026-05-27
 
 - Correct the npm executable metadata so `npx chat-takeout-md` installs the CLI command.

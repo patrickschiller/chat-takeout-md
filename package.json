@@ -1,10 +1,10 @@
 {
   "name": "chat-takeout-md",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Convert Claude and Gemini data exports into portable Markdown archives with attachments.",
   "type": "commonjs",
   "bin": {
-    "chat-takeout-md": "./bin/chat-takeout-md.js"
+    "chat-takeout-md": "bin/chat-takeout-md.js"
   },
   "scripts": {
     "convert": "node ./bin/chat-takeout-md.js",

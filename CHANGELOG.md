@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 - 2026-05-27
+
+- Correct the npm executable metadata so `npx chat-takeout-md` installs the CLI command.
+
 ## 0.1.0 - 2026-05-27
 
 - Convert Claude `conversations.json` exports to Markdown.

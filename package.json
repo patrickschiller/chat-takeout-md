@@ -36,7 +36,13 @@
     "markdown",
     "chat-export",
     "archive",
-    "cli"
+    "cli",
+    "data-portability",
+    "offline-first",
+    "privacy",
+    "converter",
+    "ai-chat",
+    "export-tool"
   ],
   "license": "MIT"
 }
